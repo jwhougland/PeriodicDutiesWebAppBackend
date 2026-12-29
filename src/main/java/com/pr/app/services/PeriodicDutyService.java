@@ -1,7 +1,9 @@
 package com.pr.app.services;
 
 import com.pr.app.models.DutyFrequencyEnum;
+import com.pr.app.models.DutyTypeEnum;
 import com.pr.app.repositories.DutyFrequencyEnumRepository;
+import com.pr.app.repositories.DutyTypeEnumRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -19,11 +21,21 @@ public class PeriodicDutyService {
     private final DutyFrequencyEnumRepository dutyFrequencyEnumRepository;
 
     /**
-     * Creates a fully initialized periodic duty service using the given data
-     * @param dutyFrequencyEnumRepository Facilitates reading duty frequency enum entities from persistent storage
+     * Facilitates reading duty type enum entities from persistent storage
      */
-    public PeriodicDutyService(DutyFrequencyEnumRepository dutyFrequencyEnumRepository) {
+    private final DutyTypeEnumRepository dutyTypeEnumRepository;
+
+    /**
+     * Creates a fully initialized periodic duty service using the given data
+     *
+     * @param dutyFrequencyEnumRepository Facilitates reading duty frequency enum entities from persistent storage
+     * @param dutyTypeEnumRepository      Facilitates reading duty type enum entities from persistent storage
+     */
+    public PeriodicDutyService(DutyFrequencyEnumRepository dutyFrequencyEnumRepository,
+                               DutyTypeEnumRepository dutyTypeEnumRepository) {
+
         this.dutyFrequencyEnumRepository = dutyFrequencyEnumRepository;
+        this.dutyTypeEnumRepository = dutyTypeEnumRepository;
     }
 
     /**
@@ -35,5 +47,16 @@ public class PeriodicDutyService {
         List<DutyFrequencyEnum> allDutyFrequencyEnums = dutyFrequencyEnumRepository.findAll();
         allDutyFrequencyEnums.sort(Comparator.comparing(DutyFrequencyEnum::getFrequencyEnum));
         return allDutyFrequencyEnums;
+    }
+
+    /**
+     * Responsible for getting a collection of duty type (enum, description) pairs,
+     * in ascending order based on the enum value.
+     */
+    public List<DutyTypeEnum> getAllDutyTypeEnums() {
+
+        List<DutyTypeEnum> allDutyTypeEnums = dutyTypeEnumRepository.findAll();
+        allDutyTypeEnums.sort(Comparator.comparing(DutyTypeEnum::getTypeEnum));
+        return allDutyTypeEnums;
     }
 }

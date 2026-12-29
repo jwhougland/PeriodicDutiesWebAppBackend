@@ -1,6 +1,7 @@
 package com.pr.app.controllers;
 
 import com.pr.app.models.DutyFrequencyEnum;
+import com.pr.app.models.DutyTypeEnum;
 import com.pr.app.services.PeriodicDutyService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -40,6 +41,16 @@ public class PeriodicDutyApiController {
     @GetMapping("/dutyFrequencyEnum")
     public ResponseEntity<List<DutyFrequencyEnum>> getAllDutyFrequencyEnums() {
 
-        return  ResponseEntity.ok(periodicDutyService.getAllDutyFrequencyEnums());
+        return ResponseEntity.ok(periodicDutyService.getAllDutyFrequencyEnums());
+    }
+
+    /**
+     * Responsible for getting a collection of duty type (enum, description) pairs,
+     * in ascending order based on the enum value.
+     */
+    @GetMapping("/dutyTypeEnum")
+    public ResponseEntity<List<DutyTypeEnum>> getAllDutyTypeEnums() {
+
+        return ResponseEntity.ok(periodicDutyService.getAllDutyTypeEnums());
     }
 }

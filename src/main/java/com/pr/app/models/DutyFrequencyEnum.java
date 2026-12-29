@@ -9,6 +9,9 @@ import jakarta.persistence.Table;
 
 import java.util.Objects;
 
+/**
+ * Defines the data associated with a duty frequency enum entity in the DB.
+ */
 @Entity
 @Table(name="DutyFrequencyEnum", schema="dbo")
 @Access(AccessType.FIELD)
