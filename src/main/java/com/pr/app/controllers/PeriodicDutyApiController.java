@@ -1,13 +1,11 @@
 package com.pr.app.controllers;
 
 import com.pr.app.models.DutyFrequencyEnum;
+import com.pr.app.models.DutyResponse;
 import com.pr.app.models.DutyTypeEnum;
 import com.pr.app.services.PeriodicDutyService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -52,5 +50,15 @@ public class PeriodicDutyApiController {
     public ResponseEntity<List<DutyTypeEnum>> getAllDutyTypeEnums() {
 
         return ResponseEntity.ok(periodicDutyService.getAllDutyTypeEnums());
+    }
+
+    /**
+     * Responsible for getting a collection of duty response models based on the given
+     * type enum path variable.
+     */
+    @GetMapping("/duty/{typeEnum}")
+    public ResponseEntity<List<DutyResponse>> getAllDutiesByType(@PathVariable Integer typeEnum) {
+
+        return ResponseEntity.ok(periodicDutyService.getAllDutiesByType(typeEnum));
     }
 }
